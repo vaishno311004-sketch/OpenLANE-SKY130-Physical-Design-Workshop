@@ -8,6 +8,7 @@ Automation tools, OpenLANE, Yosys, OpenROAD and SKY130 PDK.
 | Day | Topic | Status |
 |---|---|---|
 | [Day 1](Day1/README.md) | Open-source EDA, OpenLANE, SKY130 and PicoRV32A synthesis | Completed |
+| [Day 2](Day2/README.md) | Floorplanning, placement, STA and standard-cell characterization | Completed |
 
 ## Day 1 Results
 

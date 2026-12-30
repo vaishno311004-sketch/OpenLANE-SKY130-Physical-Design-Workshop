@@ -1,0 +1,4 @@
+Stage,WNS (ns),TNS (ns),Setup slack (ns),Hold slack (ns)
+Synthesis,-0.45,-2.46,-0.45,0.18
+Global placement,-1.4,-17.14,-1.4,0.19
+Detailed placement,-0.45,-2.13,-0.45,0.19
