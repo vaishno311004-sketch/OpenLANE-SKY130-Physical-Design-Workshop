@@ -1,0 +1,10 @@
+* SPICE3 file created from sky130_inv_w043.ext - technology: sky130A
+
+X0 Y A VGND VGND sky130_fd_pr__nfet_01v8 ad=0.1763 pd=1.68 as=0.1677 ps=1.64 w=0.43 l=0.23
+X1 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.1677 pd=1.64 as=0.1763 ps=1.68 w=0.43 l=0.23
+C0 VPWR A 0.18475f
+C1 VPWR Y 0.09407f
+C2 A Y 0.05479f
+C3 Y VGND 0.16657f
+C4 A VGND 0.23264f
+C5 VPWR VGND 0.64728f

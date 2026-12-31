@@ -1,0 +1,11 @@
+--- original/sky130A.tech	2026-12-31 09:44:16.175359175 +0530
++++ modified/sky130A_incorrect.tech	2026-12-31 11:42:19.865766121 +0530
+@@ -4552,7 +4552,7 @@
+ #--------------------------------------------------
+ 
+  width allm3,m3fill 300 "Metal3 width < %d (met3.1)"
+- spacing allm3 allm3,obsm3,m3fill  300 touching_ok "Metal3 spacing < %d (met3.2)"
++ spacing allm3 allm3,obsm3,m3fill  150 touching_ok "Metal3 spacing < %d (met3.2)"
+  area allm3,obsm3 240000 300 "Metal3 minimum area < %a (met3.6)"
+ 
+  angles allm3 45 "Only 45 and 90 degree angles permitted on metal3 (x.3a)"

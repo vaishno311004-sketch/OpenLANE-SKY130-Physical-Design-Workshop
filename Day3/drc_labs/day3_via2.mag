@@ -1,0 +1,16 @@
+magic
+tech sky130A
+timestamp 1798695433
+<< metal2 >>
+rect 0 250 300 300
+rect 0 50 50 250
+rect 250 50 300 250
+rect 0 0 300 50
+<< via2 >>
+rect 50 50 250 250
+<< metal3 >>
+rect 0 250 300 300
+rect 0 50 50 250
+rect 250 50 300 250
+rect 0 0 300 50
+<< end >>

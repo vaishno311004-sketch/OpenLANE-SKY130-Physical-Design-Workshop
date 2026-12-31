@@ -1,0 +1,26 @@
+magic
+tech sky130A
+timestamp 1798697025
+<< nwell >>
+rect 0 0 400 400
+<< nsubdiff >>
+rect 100 225 200 250
+rect 100 175 125 225
+rect 175 175 200 225
+rect 100 150 200 175
+<< nsubdiffcont >>
+rect 125 175 175 225
+<< locali >>
+rect 110 225 290 240
+rect 110 175 125 225
+rect 175 175 225 225
+rect 275 175 290 225
+rect 110 160 290 175
+<< viali >>
+rect 225 175 275 225
+<< metal1 >>
+rect 210 225 290 240
+rect 210 175 225 225
+rect 275 175 290 225
+rect 210 160 290 175
+<< end >>

@@ -1,0 +1,23 @@
+DAY 3 - SKY130 CMOS INVERTER CHARACTERIZATION
+
+Technology: SKY130A
+Simulator: ngspice 45.2
+Process corner: TT
+Supply voltage: 1.8 V
+Temperature: 27 C
+External load capacitance: 10 fF
+
+NMOS width: 0.43 um
+PMOS width: 0.43 um
+Channel length: 0.23 um
+
+DRC violations before correction: 4
+DRC violations after correction: 0
+
+Rise time: 276.0383 ps
+Fall time: 83.28390 ps
+TPHL: 95.00669 ps
+TPLH: 241.0897 ps
+Average propagation delay: 168.0482 ps
+
+Result: Functional transient simulation verified.

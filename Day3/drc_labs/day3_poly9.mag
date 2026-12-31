@@ -1,0 +1,10 @@
+magic
+tech sky130A
+timestamp 1798696118
+<< error_p >>
+rect 80 0 108 200
+<< poly >>
+rect 80 0 130 200
+<< ppolyres >>
+rect 0 0 50 200
+<< end >>
