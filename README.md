@@ -11,7 +11,7 @@ This repository documents my practical learning journey through the RTL-to-GDSII
 | [Day 1](Day1/README.md) | Open-source EDA, OpenLANE, SKY130 and PicoRV32A synthesis | ✅ Completed |
 | [Day 2](Day2/README.md) | Floorplanning, placement, STA and standard-cell characterization | ✅ Completed |
 | [Day 3](Day3/README.md) | Custom CMOS inverter layout, ngspice characterization and DRC verification | ✅ Completed |
-| Day 4 | Timing analysis and clock tree synthesis | ⏳ Upcoming |
+| [Day 4](Day4/README.md) | Custom cell integration, OpenSTA, timing ECO and clock tree synthesis | ✅ Completed |
 | Day 5 | Routing and final physical design | ⏳ Upcoming |
 
 ## Tools and Technologies
@@ -181,6 +181,120 @@ The original installed PDK was preserved throughout the experiment.
 
 ---
 
+
+## Day 4 – Pre-layout Timing Analysis and Clock Tree Synthesis
+
+### Experiments Performed
+
+- Routing grid alignment and standard-cell pin verification
+- Custom CMOS inverter LEF generation
+- Liberty timing library preparation
+- Custom inverter integration into PicoRV32A
+- Logic synthesis, floorplanning and placement
+- Static timing analysis using OpenSTA
+- Critical path identification
+- Timing Engineering Change Order (ECO)
+- Clock Tree Synthesis (CTS)
+- Post-CTS setup and hold timing analysis
+- Impact of larger clock buffers on timing
+
+### Custom Inverter Integration
+
+| Parameter | Result |
+|---|---:|
+| Technology | SKY130A |
+| OpenLane version | 1.0.2 |
+| Custom cell | sky130_vsdinv |
+| Total standard cells | 16,983 |
+| Flip-flops | 1,613 |
+| Custom inverter instances | 379 |
+| Custom inverter retention after placement | 100% |
+| Synthesized area | 0.161240 mm² |
+| Clock period | 10 ns |
+| Target frequency | 100 MHz |
+
+### Timing Analysis Results
+
+| Design Stage | Setup WNS (ns) | Setup TNS (ns) | Hold Slack (ns) |
+|---|---:|---:|---:|
+| Synthesis | -0.35 | -1.81 | +0.18 |
+| Initial global placement | -1.37 | -15.67 | +0.19 |
+| Global placement | -1.44 | -17.09 | +0.19 |
+| Detailed placement | -0.35 | -1.41 | +0.20 |
+| Original CTS | -0.43 | -2.14 | +0.07 |
+| Larger CTS buffers | -0.43 | -2.14 | +0.07 |
+
+### Worst Negative Slack Analysis
+
+![Day 4 WNS](Day4/graphs/day4_wns.png)
+
+### Total Negative Slack Analysis
+
+![Day 4 TNS](Day4/graphs/day4_tns.png)
+
+### Hold Timing Analysis
+
+![Day 4 Hold](Day4/graphs/day4_hold.png)
+
+### Timing ECO Experiments
+
+Standalone timing analysis was performed using OpenSTA 3.2.0.
+Two OR4 gates on the critical path were resized individually and
+jointly to evaluate the influence of drive strength on timing.
+
+| Experiment | Setup Slack (ns) | Hold Slack (ns) | Setup Change (ps) |
+|---|---:|---:|---:|
+| Baseline | 0.4668 | 0.1743 | 0.00 |
+| ECO 1 | 0.3174 | 0.1743 | -149.40 |
+| ECO 2 | 0.3088 | 0.1743 | -158.00 |
+| ECO 3 | 0.1596 | 0.1743 | -307.20 |
+
+![Timing ECO](Day4/graphs/day4_eco.png)
+
+The original configuration provided the best standalone setup slack.
+These experiments demonstrated that increasing cell drive strength
+does not guarantee improved timing.
+
+The standalone analysis excluded placement-estimated interconnect
+parasitics and was evaluated separately from the OpenLane timing results.
+
+### Clock Tree Synthesis Results
+
+| Parameter | Original CTS | Larger Buffer CTS |
+|---|---:|---:|
+| Allowed buffer strengths | 8, 4, 2 | 8, 4 |
+| Root buffer strength | 16 | 16 |
+| Clock sinks | 1,613 | 1,613 |
+| Clock clusters | 204 | 204 |
+| Clock buffers inserted | 213 | 213 |
+| Clock subnets | 213 | 213 |
+| Clock tree depth | 3–4 | 3–4 |
+| Clock skew | 0.29 ns | 0.29 ns |
+| Setup WNS | -0.43 ns | -0.43 ns |
+| Hold slack | +0.07 ns | +0.07 ns |
+
+![Clock Skew Comparison](Day4/graphs/day4_cts_skew.png)
+
+### Key Engineering Observations
+
+- Successfully integrated 379 custom inverter instances.
+- Reduced setup WNS violation magnitude by 75.69% between global and detailed placement.
+- Reduced setup TNS violation magnitude by 91.75% during the same stages.
+- Maintained positive worst hold slack throughout the measured stages.
+- Investigated and resolved missing effective clock constraints.
+- Demonstrated the influence of cell sizing on timing performance.
+- Observed identical reported timing after restricting CTS buffer strengths.
+- Identified 41 unconstrained endpoints requiring further investigation.
+- Post-CTS setup timing closure remains outstanding.
+
+The custom inverter integration used the workshop reference Liberty
+model. Independent timing characterization of the modified transistor
+geometry remains necessary.
+
+[View complete Day 4 documentation](Day4/README.md)
+
+---
+
 ## Repository Structure
 
 ```text
@@ -196,6 +310,15 @@ OpenLANE-SKY130-Physical-Design-Workshop/
 │   ├── screenshots/
 │   ├── scripts/
 │   └── README.md
+├── Day4/
+│   ├── config/
+│   ├── graphs/
+│   ├── lef/
+│   ├── reports/
+│   ├── screenshots/
+│   ├── scripts/
+│   ├── sta/
+│   └── README.md
 └── README.md
 ```
 
@@ -208,6 +331,11 @@ OpenLANE-SKY130-Physical-Design-Workshop/
 - Post-layout parasitic extraction
 - Propagation delay and noise margin analysis
 - Design rule checking and technology file verification
+- Custom standard-cell integration into OpenLane
+- Static timing analysis using OpenSTA
+- Critical path analysis and timing ECO
+- Clock tree synthesis and clock skew analysis
+- Post-CTS setup and hold timing verification
 
 ## References and Acknowledgements
 
