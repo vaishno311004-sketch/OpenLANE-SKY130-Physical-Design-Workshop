@@ -1,0 +1,7 @@
+Stage,WNS_ns,TNS_ns,Hold_ns
+Synthesis,-0.35,-1.81,0.18
+Initial placement,-1.37,-15.67,0.19
+Global placement,-1.44,-17.09,0.19
+Detailed placement,-0.35,-1.41,0.2
+Original CTS,-0.43,-2.14,0.07
+Larger buffers,-0.43,-2.14,0.07

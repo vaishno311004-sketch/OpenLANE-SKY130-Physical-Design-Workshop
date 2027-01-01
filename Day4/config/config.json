@@ -1,0 +1,16 @@
+{
+    "DESIGN_NAME": "picorv32a",
+    "VERILOG_FILES": "dir::src/picorv32a.v",
+    "CLOCK_PERIOD": 10.0,
+    "CLOCK_PORT": "clk",
+    "CLOCK_NET": "ref::$CLOCK_PORT",
+    "FP_CORE_UTIL": 50,
+    "PL_TARGET_DENSITY": 0.6,
+    "SYNTH_STRATEGY": "AREA 2",
+    "MAX_FANOUT_CONSTRAINT": 6,
+    "EXTRA_LEFS": "dir::src/sky130_vsdinv.lef",
+    "LIB_SYNTH": "dir::lib/day4_typical.lib",
+    "LIB_TYPICAL": "dir::lib/day4_typical.lib",
+    "LIB_FASTEST": "dir::lib/day4_fast.lib",
+    "LIB_SLOWEST": "dir::lib/day4_slow.lib"
+}
