@@ -1,0 +1,4 @@
+rc_corner,setup_wns_ns,setup_tns_ns,hold_slack_ns,spef_approx_MiB
+Minimum,-12.23,-1494.12,-0.02,21
+Nominal,-12.71,-1612.15,-0.17,22
+Maximum,-13.17,-1748.89,-0.29,23

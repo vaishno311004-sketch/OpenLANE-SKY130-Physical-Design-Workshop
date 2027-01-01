@@ -12,7 +12,7 @@ This repository documents my practical learning journey through the RTL-to-GDSII
 | [Day 2](Day2/README.md) | Floorplanning, placement, STA and standard-cell characterization | ✅ Completed |
 | [Day 3](Day3/README.md) | Custom CMOS inverter layout, ngspice characterization and DRC verification | ✅ Completed |
 | [Day 4](Day4/README.md) | Custom cell integration, OpenSTA, timing ECO and clock tree synthesis | ✅ Completed |
-| Day 5 | Routing and final physical design | ⏳ Upcoming |
+| [Day 5](Day5/README.md) | Routing, placement padding, SPEF and post-route STA | ✅ Completed |
 
 ## Tools and Technologies
 
@@ -295,6 +295,14 @@ geometry remains necessary.
 
 ---
 
+## Day 5 — Routing and post-route timing
+
+[Day 5 report and screenshots](Day5/README.md)
+
+One site of padding on each side of the custom inverter helped resolve the remaining li1 spacing violation. Detailed routing finished with zero reported violations, 840,223 µm of wire and 137,459 vias. Nominal setup slack was −1.65 ns and hold slack was +0.21 ns. Multi-corner timing violations remain open.
+
+![Detailed routing convergence](Day5/graphs/convergence.png)
+
 ## Repository Structure
 
 ```text
@@ -309,7 +317,8 @@ OpenLANE-SKY130-Physical-Design-Workshop/
 │   ├── reports/
 │   ├── screenshots/
 │   ├── scripts/
-│   └── README.md
+│   ├── Day5/
+└── README.md
 ├── Day4/
 │   ├── config/
 │   ├── graphs/

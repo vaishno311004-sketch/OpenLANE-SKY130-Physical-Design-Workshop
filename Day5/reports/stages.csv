@@ -1,0 +1,6 @@
+stage,setup_wns_ns,hold_slack_ns,setup_tns_ns
+Synthesis,-0.35,0.18,-1.81
+Global placement,-1.44,0.19,-17.09
+Detailed placement,-0.35,0.2,-1.41
+Padded CTS,-0.44,0.02,-1.81
+Routed (nom.),-1.65,0.21,-18.02
