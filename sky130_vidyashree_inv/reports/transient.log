@@ -1,0 +1,34 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * sky130 personalized cmos inverter
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+y                                          1.8
+a                                            0
+vgnd                                         0
+vpwr                                       1.8
+vin#branch                                   0
+vss#branch                         1.84002e-12
+vdd#branch                        -1.84002e-12
+
+ Reference value :  0.00000e+00 Reference value :  3.03950e-09 Reference value :  6.20450e-09 Reference value :  9.39550e-09 Reference value :  1.26085e-08 Reference value :  1.58225e-08 Reference value :  1.89955e-08
+No. of Data Rows : 20068
+rise_time           =  1.652050e-10 targ=  3.403138e-09 trig=  3.237933e-09
+fall_time           =  5.464352e-11 targ=  1.151086e-09 trig=  1.096443e-09
+tphl                =  7.220484e-11 targ=  1.122205e-09 trig=  1.050000e-09
+tplh                =  1.608401e-10 targ=  3.310840e-09 trig=  3.150000e-09
+tpd = 1.165225e-10
+ngspice-45.2 done

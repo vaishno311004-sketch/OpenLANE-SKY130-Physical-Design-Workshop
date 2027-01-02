@@ -1,0 +1,5 @@
+* SKY130A inverter schematic. SKY130 subcircuit dimensions in micrometres.
+.subckt sky130_vidyashree_inv A Y VPWR VGND
+XN Y A VGND VGND sky130_fd_pr__nfet_01v8 w=0.64 l=0.23
+XP Y A VPWR VPWR sky130_fd_pr__pfet_01v8 w=0.80 l=0.23
+.ends sky130_vidyashree_inv

@@ -1,0 +1,13 @@
+* NGSPICE file created from sky130_vidyashree_inv.ext - technology: sky130A
+
+.subckt sky130_vidyashree_inv A Y VPWR VGND
+X0 Y A VGND VGND sky130_fd_pr__nfet_01v8 ad=0.2624 pd=2.1 as=0.2496 ps=2.06 w=0.64 l=0.23
+X1 Y A VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.312 pd=2.38 as=0.328 ps=2.42 w=0.8 l=0.23
+C0 VPWR A 0.1256f
+C1 VPWR Y 0.08807f
+C2 A Y 0.04695f
+C3 Y VGND 0.16935f
+C4 A VGND 0.21648f
+C5 VPWR VGND 0.63458f
+.ends
+

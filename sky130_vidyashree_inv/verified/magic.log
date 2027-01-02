@@ -1,0 +1,32 @@
+
+Magic 8.3 revision 695 - Compiled on Sat Nov  7 09:48:04 PM IST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "sky130_vidyashree_inv" from command line.
+Cell sky130_vidyashree_inv read from current working directory
+Scaled magic input cell sky130_vidyashree_inv geometry by factor of 2
+Using technology "sky130A", version 1.0.493-0-g0fe599b
+DRC style is now "drc(full)"
+Loading DRC CIF style.
+Total DRC errors found: 0
+No errors found.
+Extracting sky130_vidyashree_inv into sky130_vidyashree_inv.ext:
+Processing sky130_vidyashree_inv
+exttospice finished.
+Generating LEF output sky130_vidyashree_inv.lef for cell sky130_vidyashree_inv:
+Diagnostic:  Write LEF header for cell sky130_vidyashree_inv
+Diagnostic:  Writing LEF output for cell sky130_vidyashree_inv
+Diagnostic:  Scale value is 0.005000

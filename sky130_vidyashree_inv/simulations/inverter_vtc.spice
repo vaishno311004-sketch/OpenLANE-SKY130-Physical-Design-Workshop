@@ -1,0 +1,39 @@
+* Voltage Transfer Characteristics
+* sky130_vidyashree_inv
+
+.lib "/home/vidyashree/.ciel/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+
+.include "netlists/sky130_vidyashree_inv.spice"
+
+XINV A Y VPWR VGND sky130_vidyashree_inv
+
+VDD VPWR 0 DC 1.8
+VSS VGND 0 DC 0
+
+VIN A VGND DC 0
+
+CLOAD Y VGND 10f
+
+.temp 27
+
+.dc VIN 0 1.8 0.001
+
+.control
+run
+
+let gain = deriv(v(Y))
+let diff = v(Y)-v(A)
+
+meas dc vm FIND v(A) WHEN diff=0 CROSS=1
+meas dc vil FIND v(A) WHEN gain=-1 FALL=1
+meas dc vih FIND v(A) WHEN gain=-1 RISE=1
+meas dc gain_min MIN gain
+
+set wr_singlescale
+set wr_vecnames
+
+wrdata graphs/inverter_vtc.dat v(A) v(Y) gain
+
+quit
+.endc
+.end

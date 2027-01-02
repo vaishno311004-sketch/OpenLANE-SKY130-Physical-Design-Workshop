@@ -13,6 +13,7 @@ This repository documents my practical learning journey through the RTL-to-GDSII
 | [Day 3](Day3/README.md) | Custom CMOS inverter layout, ngspice characterization and DRC verification | ✅ Completed |
 | [Day 4](Day4/README.md) | Custom cell integration, OpenSTA, timing ECO and clock tree synthesis | ✅ Completed |
 | [Day 5](Day5/README.md) | Routing, placement padding, SPEF and post-route STA | ✅ Completed |
+| [sky130_vidyashree_inv](sky130_vidyashree_inv/README.md) | Additional inverter · Wn / Wp = 0.64 / 0.80 µm | ✅ Cell DRC and characterization |
 
 ## Tools and Technologies
 
